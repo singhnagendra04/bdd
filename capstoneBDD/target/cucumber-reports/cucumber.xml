@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Cucumber" time="210.486" tests="7" skipped="0" failures="0" errors="0">
+<testcase classname="User Account Management" name="User registration" time="25.002">
+<system-out><![CDATA[
+Given I am on the Demoblaze homepage........................................passed
+When I click on "Sign up"...................................................passed
+And I register with username "nagendra04" and password "Admin@123"..........passed
+Then I should see an alert "This user already exist.".......................passed
+]]></system-out>
+</testcase>
+<testcase classname="User Account Management" name="User login" time="43.791">
+<system-out><![CDATA[
+Given I am on the Demoblaze homepage........................................passed
+When I click on the "Log in"................................................passed
+And I login with username "nagendra04" and password "Admin@123".............passed
+Then I should see a welcome message with username "nagendra04"..............passed
+]]></system-out>
+</testcase>
+<testcase classname="User Account Management" name="Profile cannot be changed directly (site lacks profile)" time="28.018">
+<system-out><![CDATA[
+Given I am logged in as "nagendra04"........................................passed
+Then there is no profile management functionality...........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Checkout Process" name="Complete checkout with valid details" time="43.488">
+<system-out><![CDATA[
+Given I have added "Samsung galaxy s6" to my cart...........................passed
+When I proceed to cart and place order......................................passed
+And I fill order form with name "Nagendra Singh", country "India", city "Lucknow", credit card "1234567890", month "12", year "2025".passed
+And I confirm purchase......................................................passed
+Then I should see a confirmation dialog with purchase details...............passed
+]]></system-out>
+</testcase>
+<testcase classname="Product Details and Cart Management" name="View product details" time="21.629">
+<system-out><![CDATA[
+Given I am on the Demoblaze homepage........................................passed
+When I click on the "Samsung galaxy s6" product.............................passed
+Then I should see the product details page with title "Samsung galaxy s6"...passed
+And I should see a visible "Add to cart" button.............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Product Details and Cart Management" name="Add product to cart" time="9.021">
+<system-out><![CDATA[
+Given I am viewing the "Samsung galaxy s6" details page.....................passed
+When I click "Add to cart"..................................................passed
+Then I should see an alert confirming "Product added".......................passed
+]]></system-out>
+</testcase>
+<testcase classname="Product Details and Cart Management" name="Manage cart: add and remove items" time="38.581">
+<system-out><![CDATA[
+Given I have added "Samsung galaxy s6" to the cart..........................passed
+When I navigate to the cart.................................................passed
+Then the cart should list "Samsung galaxy s6"...............................passed
+When I click "Delete" on the item...........................................passed
+Then the cart should be empty...............................................passed
+]]></system-out>
+</testcase>
+</testsuite>
